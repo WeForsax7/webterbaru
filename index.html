@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>weforsax7</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #particles-js {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .profile-card {
+      background-color: rgba(20, 20, 35, 0.8);
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 20px;
+      border: 2px solid #00ff88;
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+      text-align: center;
+      z-index: 1;
+      animation: fadeInUp 1.5s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ANIMASI FOTO BARU - NAIK TURUN + GLOW BERKEDIP */
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      object-fit: cover;
+      /* Efek glow yang berkedip */
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.8), 
+                  0 0 25px rgba(0, 255, 136, 0.5),
+                  0 0 35px rgba(0, 255, 136, 0.3);
+      border: 3px solid #00ff88;
+      animation: floatUpDown 3s ease-in-out infinite, 
+                 pulseGlow 2s ease-in-out infinite;
+    }
+
+    /* Gerak naik turun */
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Glow berkedip */
+    @keyframes pulseGlow {
+      0%, 100% { 
+        box-shadow: 0 0 15px rgba(0, 255, 136, 0.8), 
+                    0 0 25px rgba(0, 255, 136, 0.5),
+                    0 0 35px rgba(0, 255, 136, 0.3); 
+        border-color: #00ff88;
+      }
+      50% { 
+        box-shadow: 0 0 20px rgba(0, 255, 136, 1), 
+                    0 0 35px rgba(0, 255, 136, 0.7),
+                    0 0 50px rgba(0, 255, 136, 0.5); 
+        border-color: #00ffff;
+      }
+    }
+
+    .username {
+      color: #00ff88;
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+      overflow: hidden;
+      border-right: 4px solid #00ff88;
+      white-space: nowrap;
+      animation: typing 2s steps(10) forwards, blink 0.75s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      from, to { border-color: transparent; }
+      50% { border-color: #00ff88; }
+    }
+
+    .greeting {
+      color: #ffffff;
+      font-size: 1rem;
+      margin-bottom: 30px;
+      line-height: 1.5;
+      animation: fadeIn 2s ease 1s forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      background-color: rgba(30, 30, 50, 0.9);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 12px;
+      border: 1px solid #00ff88;
+      font-size: 1.1rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        to right, 
+        transparent, 
+        rgba(0, 255, 136, 0.2), 
+        transparent
+      );
+      transform: rotate(30deg);
+      animation: shine 3s infinite linear;
+    }
+
+    @keyframes shine {
+      from { transform: translateX(-100%) rotate(30deg); }
+      to { transform: translateX(100%) rotate(30deg); }
+    }
+
+    .social-btn:hover {
+      background-color: #00ff88;
+      color: #0a0a0a;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.8), 0 0 40px rgba(0, 255, 136, 0.5);
+      transform: scale(1.05);
+    }
+
+    .social-btn i {
+      font-size: 1.3rem;
+      transition: transform 0.3s ease;
+    }
+
+    .social-btn:hover i {
+      transform: rotate(15deg) scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <div class="profile-card">
+    <!-- Foto kamu yang udah pas nih -->
+    <img src="https://i.imgur.com/5aXWooa.jpeg" alt="Profil" class="profile-img">
+    
+    <h1 class="username">weforsax7</h1>
+    <p class="greeting">SELAMAT DATANG DI WEB DEVELOPER
+    JIKA ADA KEPERLUAN HUBUNGI SAYA YAA</p>
+
+    <div class="social-links">
+      <a href="https://instagram.com/weforsax7" class="social-btn">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <a href="https://wa.me/6282113330804" class="social-btn">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+      <a href="mailto:weforsax7@email.com" class="social-btn">
+        <i class="fas fa-envelope"></i> Gmail
+      </a>
+      <a href="https://t.me/WeForSax17" class="social-btn">
+        <i class="fab fa-telegram"></i> Telegram
+      </a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80, density: { enable: true, value_area: 800 } },
+        color: { value: "#00ff88" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5, random: true },
+        size: { value: 3, random: true },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: "#00ff88",
+          opacity: 0.2,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 1,
+          direction: "none",
+          random: true,
+          straight: false,
+          out_mode: "out",
+          bounce: false
+        }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: {
+          onhover: { enable: true, mode: "grab" },
+          onclick: { enable: true, mode: "push" },
+          resize: true
+        },
+        modes: {
+          grab: { distance: 140, line_linked: { opacity: 0.4 } },
+          push: { particles_nb: 4 }
+        }
+      },
+      retina_detect: true
+    });
+  </script>
+</body>
+</html>
